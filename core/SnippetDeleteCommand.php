@@ -24,28 +24,13 @@ class SnippetDeleteCommand extends Command {
 	private int $owner_id;
 
 	/**
-	 * Constructor
-	 *
-	 * @param array $p_data The command data.
-	 */
-	function __construct( array $p_data ) {
-		parent::__construct( $p_data );
-	}
-
-	/**
 	 * Validate the data.
 	 *
 	 * @return void
 	 * @throws ClientException
 	 */
 	protected function validate() {
-		$this->snippet_id = (int)$this->query( 'id' );
-		if( !$this->snippet_id ) {
-			throw new ClientException(
-				'Snippet id not specified',
-				ERROR_EMPTY_FIELD,
-				array( 'id' ) );
-		}
+		$this->snippet_id = helper_parse_id( $this->query( 'id' ), 'id' );
 
 		$t_snippet = Snippet::load_by_id( $this->snippet_id, /* user_id */ null );
 		if( !$t_snippet ) {

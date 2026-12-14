@@ -38,22 +38,13 @@ class SnippetUpdateCommand extends Command {
 	private string $text;
 
 	/**
-	 * Constructor
-	 *
-	 * @param array $p_data The command data.
-	 */
-	function __construct( array $p_data ) {
-		parent::__construct( $p_data );
-	}
-
-	/**
 	 * Validate the data.
 	 *
 	 * @return void
 	 * @throws ClientException
 	 */
 	protected function validate() {
-		$this->snippet_id = (int)$this->query( 'id' );
+		$this->snippet_id = helper_parse_id( $this->query( 'id' ), 'id' );
 		$this->name = $this->payload( 'name', '' );
 		$this->text = $this->payload( 'text', '' );
 
